@@ -5,7 +5,9 @@ All notable changes to `pyMultiFit` are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [2.0.1] - 2026-12-29
+
+**PRs:** [PR #164]
 
 ### Added
 
@@ -548,6 +550,7 @@ Initial public release.
 [PR #140]: https://github.com/syedalimohsinbukhari/pyMultiFit/pull/140
 [PR #141]: https://github.com/syedalimohsinbukhari/pyMultiFit/pull/141
 [PR #152]: https://github.com/syedalimohsinbukhari/pyMultiFit/pull/152
+[PR #164]: https://github.com/syedalimohsinbukhari/pyMultiFit/pull/164
 [issue #2]: https://github.com/syedalimohsinbukhari/pyMultiFit/issues/2
 [issue #3]: https://github.com/syedalimohsinbukhari/pyMultiFit/issues/3
 [issue #6]: https://github.com/syedalimohsinbukhari/pyMultiFit/issues/6
@@ -617,6 +620,7 @@ Initial public release.
 [issue #121]: https://github.com/syedalimohsinbukhari/pyMultiFit/issues/121
 [issue #127]: https://github.com/syedalimohsinbukhari/pyMultiFit/issues/127
 
+[2.0.1]: https://github.com/syedalimohsinbukhari/pyMultiFit/compare/v2.0.0...v2.0.1
 [2.0.0]: https://github.com/syedalimohsinbukhari/pyMultiFit/compare/v1.0.9...v2.0.0
 [1.0.9]: https://github.com/syedalimohsinbukhari/pyMultiFit/compare/v1.0.8...v1.0.9
 [1.0.8]: https://github.com/syedalimohsinbukhari/pyMultiFit/compare/v1.0.7...v1.0.8
