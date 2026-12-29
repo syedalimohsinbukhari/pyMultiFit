@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Support for Python 3.13 and 3.14, both tested in CI.
+
 ### Changed
 
 - Requires `plotez>=0.5`, which keeps the labels and title already on an axis; the internal workaround for this was removed.
