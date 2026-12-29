@@ -59,7 +59,7 @@ git checkout -b feature/your-feature-name
 
 * Follow our coding style:
 
-  * Use **ruff** for formatting.
+  * Use **black** for formatting, with a line length of 120: `black src/pymultifit/ -C -l 120`.
   * Use **nox** for automated testing and linting.
   * Add **docstrings** for all public functions and classes.
   * Keep commits heading small but add a good description.
@@ -71,7 +71,7 @@ git checkout -b feature/your-feature-name
 We use **pytest** for testing.
 
 ```bash
-pytest /src/test/
+pytest src/tests
 ```
 
 * Please write tests for new features and bug fixes.

@@ -14,7 +14,7 @@ CODE_LOCATIONS = ["src/pymultifit/", "src/tests/", "noxfile.py"]
 
 @nox.session
 def lint(session):
-    """Lint the code using Ruff and Pylint."""
+    """Format the code using Black and lint it using Pylint."""
     session.install(".", "black", "pylint")
     for path in CODE_LOCATIONS:
         session.run("black", path, "-C", "-l", "120", "-t", "py310")
@@ -23,7 +23,7 @@ def lint(session):
 
 @nox.session
 def type_check(session):
-    """Type-check the code using Pyright."""
+    """Type-check the code using mypy."""
     session.install(".", "mypy", "pip")
     session.run("mypy", "--install-types", "--non-interactive", CODE_LOCATIONS[0])
 
