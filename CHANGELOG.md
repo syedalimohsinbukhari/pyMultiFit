@@ -5,6 +5,16 @@ All notable changes to `pyMultiFit` are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Changed
+
+- Requires `plotez>=0.5`, which keeps the labels and title already on an axis; the internal workaround for this was removed.
+
+### Fixed
+
+- `FitPlotter.plot_residuals()` keeps the title already on the axis with `plotez` 0.5, which would otherwise blank it.
+
 ## [2.0.0] - 2026-10-23
 
 **PRs:** [PR #107], [PR #114], [PR #116], [PR #120], [PR #123], [PR #124], [PR #125], [PR #126], [PR #128], [PR #140], [PR #141], [PR #152] · **Issues:** [issue #89], [issue #90], [issue #91], [issue #94], [issue #95], [issue #97], [issue #99], [issue #100], [issue #115], [issue #117], [issue #118], [issue #119], [issue #121], [issue #127]

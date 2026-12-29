@@ -453,7 +453,7 @@ platformdirs==4.13.5 ; python_full_version >= '3.11'
     #   nox
     #   pylint
     #   virtualenv
-plotez==0.4.0
+plotez==0.5.0
     # via pymultifit
 pluggy==1.7.0
     # via

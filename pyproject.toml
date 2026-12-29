@@ -16,7 +16,7 @@ dependencies = [
     "deprecation",
     "matplotlib",
     "numpy",
-    "plotez",
+    "plotez>=0.5",
     "scipy",
     "types-deprecated"
 ]

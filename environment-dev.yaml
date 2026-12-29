@@ -20,7 +20,7 @@ dependencies:
             # runtime
             - custom-inherit
             - deprecation
-            - plotez
+            - plotez>=0.5
             - types-deprecated
             # tests
             - pytest

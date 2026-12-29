@@ -251,6 +251,17 @@ class TestOverlaysKeepAxisText:
         ax = fitter.plotter.plot_prediction_intervals(pi_levels=95)
         assert _text(ax) == ("X", "Y", "PI")
 
+    def test_prediction_interval_text_can_be_blanked(self, fitter):
+        ax = self._fitted_axis(fitter)
+        fitter.plotter.plot_prediction_intervals(pi_levels=95, x_label="", y_label="", plot_title="", axis=ax)
+        assert _text(ax) == ("", "", "")
+
+    def test_residuals_keep_an_existing_title(self, fitter):
+        _, ax = plt.subplots()
+        ax.set_title("My residuals")
+        fitter.plotter.plot_residuals(axis=ax)
+        assert ax.get_title() == "My residuals"
+
 
 # ---------------------------------------------------------------------------
 # regression: qq_compare inputs

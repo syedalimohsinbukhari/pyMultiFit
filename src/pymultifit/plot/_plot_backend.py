@@ -2,8 +2,6 @@
 
 from __future__ import annotations
 
-from collections.abc import Iterator
-from contextlib import contextmanager
 from typing import TYPE_CHECKING
 
 import matplotlib.pyplot as plt
@@ -80,16 +78,15 @@ def _ci_plotter(ci: ConfidenceIntervals, overall: bool | None, individual: bool 
 
     axis = _single_axis_sanitizer(axis=axis)
 
-    with _keep_axis_text(axis, defaults=("X", "Y", "")):
-        if draw_overall:
-            for level, alpha_ in zip(ci.levels, alphas):
-                _helper(ci.overall[level], f"{level:g}% CI (overall)", alpha_)
+    if draw_overall:
+        for level, alpha_ in zip(ci.levels, alphas):
+            _helper(ci.overall[level], f"{level:g}% CI (overall)", alpha_)
 
-        if draw_individual:
-            for level, alpha_ in zip(ci.levels, alphas):
-                for idx, band in enumerate(ci.individual[level]):
-                    label = f"{level:g}% CI (fit {idx + 1})" if idx == 0 else ""  # label first only
-                    _helper(band, label, alpha_)
+    if draw_individual:
+        for level, alpha_ in zip(ci.levels, alphas):
+            for idx, band in enumerate(ci.individual[level]):
+                label = f"{level:g}% CI (fit {idx + 1})" if idx == 0 else ""  # label first only
+                _helper(band, label, alpha_)
 
     axis.legend()
     _grid(axis)
@@ -136,26 +133,6 @@ def _fit_and_residual(
     ax2.legend_ = None
 
     return ax1, ax2
-
-
-@contextmanager
-def _keep_axis_text(
-    axis: Axes,
-    overrides: tuple[str | None, str | None, str | None] = (None, None, None),
-    defaults: tuple[str, str, str] = ("X", "Y", ""),
-) -> Iterator[None]:
-    """Keep the x label, y label and title of ``axis`` across calls that reset them (``plotez`` always does).
-
-    On exit each text is, in order of preference, the given override, the text the axis had before, or the default.
-    """
-    before = (axis.get_xlabel(), axis.get_ylabel(), axis.get_title())
-    try:
-        yield
-    finally:
-        for setter, override, kept, default in zip(
-            (axis.set_xlabel, axis.set_ylabel, axis.set_title), overrides, before, defaults
-        ):
-            setter(override if override is not None else (kept or default))
 
 
 def _axes_pair(axes) -> tuple[Axes, Axes]:
@@ -282,28 +259,33 @@ def _prediction_interval(
 
     pi_colors = [plt.get_cmap("YlOrBr")(v) for v in np.linspace(0.35, 0.75, len(levels))]
 
-    # explicit labels win, otherwise the text already on the axis is kept (plotez would reset it)
-    with _keep_axis_text(axis, overrides=(x_label, y_label, plot_title), defaults=("X", "Y", "PI")):
-        for pi, col_ in zip(levels, pi_colors):
-            alpha_stat = 1 - pi / 100
-            t_crit = t.ppf(1 - alpha_stat / 2, df=max(n - k, 1))
-            axis = plot_errorband(
-                x_data=result.x,
-                y_data=fitted,
-                y_lower=fitted - t_crit * sigma,
-                y_upper=fitted + t_crit * sigma,
-                line_config=lpc(c=FIT_COLOR, zorder=10),
-                band_config=ebc(c=col_, label=f"{pi:g}% PI"),
-                axis=axis,
-            )
+    if plot_title is None and not axis.get_title():
+        plot_title = "PI"
 
-        axis = plot_xy(
+    for pi, col_ in zip(levels, pi_colors):
+        alpha_stat = 1 - pi / 100
+        t_crit = t.ppf(1 - alpha_stat / 2, df=max(n - k, 1))
+        axis = plot_errorband(
             x_data=result.x,
-            y_data=result.y,
-            plot_config=spc(s=SCATTER_SIZE, alpha=SCATTER_ALPHA, c=SCATTER_COLOR),
-            is_scatter=True,
+            y_data=fitted,
+            y_lower=fitted - t_crit * sigma,
+            y_upper=fitted + t_crit * sigma,
+            line_config=lpc(c=FIT_COLOR, zorder=10),
+            band_config=ebc(c=col_, label=f"{pi:g}% PI"),
             axis=axis,
         )
+
+    # explicit labels win, `None` keeps the text already on the axis
+    axis = plot_xy(
+        x_data=result.x,
+        y_data=result.y,
+        x_label=x_label,
+        y_label=y_label,
+        plot_title=plot_title,
+        plot_config=spc(s=SCATTER_SIZE, alpha=SCATTER_ALPHA, c=SCATTER_COLOR),
+        is_scatter=True,
+        axis=axis,
+    )
 
     axis.legend()
     _grid(axis)
@@ -450,7 +432,7 @@ def _resid(
         data_label=data_label,
         axis=axis,
         is_scatter=is_scatter,
-        plot_title=plot_title,
+        plot_title=plot_title or None,  # an empty title would blank the one already on the axis
         plot_config=lpc(alpha=0.75),
     )
 
