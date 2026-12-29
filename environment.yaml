@@ -13,5 +13,5 @@ dependencies:
     -   pip:
             - custom-inherit
             - deprecation
-            - plotez
+            - plotez>=0.5
             - types-deprecated
